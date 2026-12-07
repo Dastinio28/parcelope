@@ -1,0 +1,10 @@
+:root { --sea: #0b2a33; --mint: #9fe0c4; --lem: #f6e27a; --ink: #f3faf8; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; place-items: center; background: linear-gradient(180deg, #f7c9a8 0%, #7fd3cf 100%); color: var(--ink); font-family: ui-rounded, "Nunito", system-ui, sans-serif; padding: 24px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 420px; text-align: center; padding: 28px 24px; border-radius: 24px; background: rgba(11, 42, 51, .9); border: 2px solid var(--mint); }
+.code { margin: 0; font-size: 3.4rem; font-weight: 900; color: var(--lem); line-height: 1; }
+h1 { margin: 12px 0 4px; font-size: 1.4rem; }
+p { margin: 0 0 18px; opacity: .9; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--lem); color: var(--sea); font-weight: 800; text-decoration: none; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

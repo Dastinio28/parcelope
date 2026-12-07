@@ -1,0 +1,33 @@
+/* Base : reset, plein écran, couche tactile. Le module interface ajoute ui.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b2a33; color: #fff; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+  touch-action: none; overscroll-behavior: none;
+}
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#ui { position: fixed; inset: 0; pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+#ui > * { pointer-events: auto; }
+[hidden] { display: none !important; }
+
+/* Tactile */
+#touch { position: fixed; inset: 0; pointer-events: none; display: none; }
+#touch.on { display: block; }
+.stick-base { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.15); opacity: 0; transition: opacity .12s; }
+.stick-base.on { opacity: 1; }
+.stick-knob { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.75); }
+.tbtn { position: absolute; border-radius: 50%; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.5);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; pointer-events: auto; }
+.tbtn.down { background: rgba(255,255,255,.45); transform: scale(.94); }
+.tb-a { width: 92px; height: 92px; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+.tb-b { width: 70px; height: 70px; right: calc(128px + env(safe-area-inset-right, 0px)); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+.tb-c { width: 64px; height: 64px; right: calc(40px + env(safe-area-inset-right, 0px)); bottom: calc(134px + env(safe-area-inset-bottom, 0px)); }
+.tpause { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px));
+  width: 44px; height: 44px; border-radius: 12px; border: 0; background: rgba(0,0,0,.35); pointer-events: auto; }
+.tpause::before, .tpause::after { content: ""; position: absolute; top: 13px; width: 5px; height: 18px; background: #fff; border-radius: 2px; }
+.tpause::before { left: 15px; } .tpause::after { right: 15px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
